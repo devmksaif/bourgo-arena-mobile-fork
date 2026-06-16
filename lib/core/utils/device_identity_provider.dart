@@ -25,7 +25,7 @@ class DeviceIdentityProvider {
     if (kIsWeb) return 'web';
     if (Platform.isAndroid) return 'android';
     if (Platform.isIOS) return 'ios';
-    return Platform.operatingSystem;
+    return 'web';
   }
 
   Future<Map<String, dynamic>> getDeviceFingerprint() async {
