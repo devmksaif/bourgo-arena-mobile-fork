@@ -58,7 +58,7 @@ class DeviceTokenRegistrar {
         } else if (Platform.isIOS) {
           platform = 'ios';
         } else {
-          platform = Platform.operatingSystem;
+          platform = 'web';
         }
       }
 
