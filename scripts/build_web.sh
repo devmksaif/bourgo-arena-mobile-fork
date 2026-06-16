@@ -11,12 +11,12 @@ echo "==> Building Flutter web app..."
 flutter clean
 flutter pub get
 
-DART_DEFINES=""
+DART_DEFINES=()
 add_define() {
   local key="$1"
   local value="$2"
   if [ -n "$value" ]; then
-    DART_DEFINES="$DART_DEFINES --dart-define=$key=$value"
+    DART_DEFINES+=("--dart-define=$key=$value")
   fi
 }
 
@@ -31,8 +31,8 @@ add_define "FIREBASE_PROJECT_ID" "${FIREBASE_PROJECT_ID}"
 add_define "DEEPL_API_KEY" "${DEEPL_API_KEY}"
 
 # Always set APP_ENV to testing to avoid production auth issues
-DART_DEFINES="$DART_DEFINES --dart-define=APP_ENV=testing"
+DART_DEFINES+=("--dart-define=APP_ENV=testing")
 
-flutter build web --release $DART_DEFINES
+flutter build web --release "${DART_DEFINES[@]}"
 
 echo "==> Build complete! Output in build/web/"
