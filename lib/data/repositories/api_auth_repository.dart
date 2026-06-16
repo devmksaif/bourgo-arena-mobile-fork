@@ -279,7 +279,7 @@ class ApiAuthRepository implements AuthRepository {
                 isEmail ? 'email' : 'phone': identifier,
                 'password': password,
                 'device_id': ?deviceId,
-              })
+              }, includeAuth: false)
               as Map<String, dynamic>;
 
       // Support responses that wrap payload in a `data` object (backend may return
@@ -547,7 +547,7 @@ class ApiAuthRepository implements AuthRepository {
         'gender': gender,
         'is_family_account': isFamilyAccount,
         'device_id': ?deviceId,
-      });
+      }, includeAuth: false);
       final response = rawResponse is Map<String, dynamic>
           ? rawResponse
           : <String, dynamic>{};
@@ -620,7 +620,7 @@ class ApiAuthRepository implements AuthRepository {
   @override
   Future<Result<void, Failure>> sendOtp(String identifier) {
     return executeApiCall(() async {
-      await _apiClient.post('/auth/send-otp', {'identifier': identifier});
+      await _apiClient.post('/auth/send-otp', {'identifier': identifier}, includeAuth: false);
       return const Success(null);
     });
   }
@@ -632,7 +632,7 @@ class ApiAuthRepository implements AuthRepository {
           await _apiClient.post('/auth/verify-otp', {
                 'identifier': identifier,
                 'otp': otp,
-              })
+              }, includeAuth: false)
               as Map<String, dynamic>;
 
       Map<String, dynamic> payload = response;
@@ -717,6 +717,7 @@ class ApiAuthRepository implements AuthRepository {
       final response = await _apiClient.post(
         '/auth/request-family-otp',
         payload,
+        includeAuth: false,
       );
       final message = response is Map<String, dynamic>
           ? response['message'] as String?

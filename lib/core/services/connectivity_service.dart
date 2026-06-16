@@ -45,6 +45,7 @@ class ConnectivityService {
         '/ping',
         fullResponse: true,
         cachePolicy: CachePolicy.noCache,
+        includeAuth: false,
       );
       return true;
     } catch (_) {
