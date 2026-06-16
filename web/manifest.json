@@ -1,11 +1,11 @@
 {
-    "name": "bourgo_arena_mobile",
-    "short_name": "bourgo_arena_mobile",
+    "name": "Bourgo Arena",
+    "short_name": "Bourgo Arena",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#0A0A0A",
+    "theme_color": "#AAFF00",
+    "description": "Bourgo Arena - Family & Loyalty Platform",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

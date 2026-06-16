@@ -1,0 +1,9 @@
+{
+  "buildCommand": "bash scripts/build_web.sh",
+  "outputDirectory": "build/web",
+  "framework": null,
+  "installCommand": "",
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
