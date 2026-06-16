@@ -14,6 +14,8 @@ flutter_launcher_icons:
   # Remove the old icon rounding on iOS (uses system rounding instead)
   remove_alpha_ios: true
   
-  # Optional: web favicon (does not affect mobile)
+  # Web favicon & PWA icons (generated from source app icon)
   web:
-    generate: false
+    generate: true
+    icon_path: "assets/icons/app_icon.png"
+    favicon_path: "web/favicon.png"
