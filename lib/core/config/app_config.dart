@@ -74,7 +74,7 @@ class AppConfig {
 
   /// Returns true if the application is running in a local environment.
   static bool get isLocalEnvironment {
-    return appEnv == 'local';
+    return appEnv == 'local' || appEnv == 'testing';
   }
 
   /// Returns true if the application is running in a test environment.
