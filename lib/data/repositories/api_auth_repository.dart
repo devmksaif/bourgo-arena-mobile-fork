@@ -815,7 +815,7 @@ class ApiAuthRepository implements AuthRepository {
     return executeApiCall(() async {
       await _apiClient.post('/auth/forgot-password', {
         'identifier': identifier,
-      });
+      }, includeAuth: false);
       return const Success(null);
     });
   }
@@ -832,7 +832,7 @@ class ApiAuthRepository implements AuthRepository {
         'otp': otp,
         'password': newPassword,
         'password_confirmation': newPassword,
-      });
+      }, includeAuth: false);
       return const Success(null);
     });
   }
