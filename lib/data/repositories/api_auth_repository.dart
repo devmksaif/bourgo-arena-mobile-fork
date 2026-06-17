@@ -279,7 +279,7 @@ class ApiAuthRepository implements AuthRepository {
                 isEmail ? 'email' : 'phone': identifier,
                 'password': password,
                 'device_id': ?deviceId,
-              }, includeAuth: false, skipAuthError: true)
+              }, skipAuthError: true)
               as Map<String, dynamic>;
 
       // Support responses that wrap payload in a `data` object (backend may return
@@ -547,7 +547,7 @@ class ApiAuthRepository implements AuthRepository {
         'gender': gender,
         'is_family_account': isFamilyAccount,
         'device_id': ?deviceId,
-      }, includeAuth: false, skipAuthError: true);
+      }, skipAuthError: true);
       final response = rawResponse is Map<String, dynamic>
           ? rawResponse
           : <String, dynamic>{};
