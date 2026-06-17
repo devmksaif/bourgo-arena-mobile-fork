@@ -575,9 +575,13 @@ GoRouter createRouter(
     GoRoute(
       path: '/activities/:id',
       builder: (context, state) {
-        final activityId = state.pathParameters['id']!;
-        final activity = state.extraAsActivity;
-        return ActivityDetailScreen(activityId: activityId, activity: activity);
+        final activity = state.extra;
+        if (activity is! Activity) {
+          // No activity passed (deep link / state restoration); fall back
+          // to the list instead of crashing on a non-null cast.
+          return const ActivitiesListScreen();
+        }
+        return ActivityDetailScreen(activity: activity);
       },
     ),
     GoRoute(
