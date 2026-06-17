@@ -263,8 +263,23 @@ Future<void> initLocator() async {
   );
 
   locator.registerLazySingleton<ApiClient>(() {
-    // Lazy setup of onAuthError so it can resolve AuthStateNotifier later
+    // Lazy setup of onAuthError so it can resolve AuthStateNotifier later.
     apiClient.onAuthError = (state) {
+      // Non-terminal auth states are recoverable in-session: the user only
+      // needs to finish a step (onboarding/verification). They must NOT log
+      // the user out — otherwise a "complete onboarding" (403
+      // ONBOARDING_INCOMPLETE) or "verify your account" response wipes the
+      // session and dumps the user to /login in a loop. Only a genuine
+      // session loss (unauthenticated / 401) should log out.
+      const recoverableStates = {
+        'pending_onboarding',
+        'pending_verification',
+        'pending_additional_verification',
+        'pending_deletion_cancellation',
+      };
+      if (state != null && recoverableStates.contains(state)) {
+        return;
+      }
       if (locator.isRegistered<LogoutUseCase>()) {
         locator<LogoutUseCase>().call();
       }
