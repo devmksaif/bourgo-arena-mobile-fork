@@ -7,9 +7,9 @@ class SearchMapper {
   static SearchResult toEntity(SearchResultModel model) {
     return SearchResult(
       title: model.title,
-      subtitle: model.subtitle,
+      subtitle: model.subtitle ?? '',
       type: _mapType(model.type),
-      iconKey: model.icon,
+      iconKey: model.icon ?? '',
       route: _mapRoute(model.type, model.id),
     );
   }

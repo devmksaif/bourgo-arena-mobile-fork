@@ -18,9 +18,9 @@ void main() {
       final entity = SearchMapper.toEntity(model);
 
       check(entity.title).equals(model.title);
-      check(entity.subtitle).equals(model.subtitle);
+      check(entity.subtitle).equals(model.subtitle!);
       check(entity.type).equals(SearchResultType.activity);
-      check(entity.iconKey).equals(model.icon);
+      check(entity.iconKey).equals(model.icon!);
     });
   });
 }
