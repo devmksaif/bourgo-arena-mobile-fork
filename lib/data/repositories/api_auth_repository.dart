@@ -620,7 +620,7 @@ class ApiAuthRepository implements AuthRepository {
   @override
   Future<Result<void, Failure>> sendOtp(String identifier) {
     return executeApiCall(() async {
-      await _apiClient.post('/auth/send-otp', {'identifier': identifier}, includeAuth: false);
+      await _apiClient.post('/auth/send-otp', {'identifier': identifier}, skipAuthError: true);
       return const Success(null);
     });
   }
@@ -632,7 +632,7 @@ class ApiAuthRepository implements AuthRepository {
           await _apiClient.post('/auth/verify-otp', {
                 'identifier': identifier,
                 'otp': otp,
-              }, includeAuth: false)
+              }, skipAuthError: true)
               as Map<String, dynamic>;
 
       Map<String, dynamic> payload = response;
@@ -717,7 +717,7 @@ class ApiAuthRepository implements AuthRepository {
       final response = await _apiClient.post(
         '/auth/request-family-otp',
         payload,
-        includeAuth: false,
+        skipAuthError: true,
       );
       final message = response is Map<String, dynamic>
           ? response['message'] as String?
@@ -816,7 +816,7 @@ class ApiAuthRepository implements AuthRepository {
     return executeApiCall(() async {
       await _apiClient.post('/auth/forgot-password', {
         'identifier': identifier,
-      }, includeAuth: false);
+      }, skipAuthError: true);
       return const Success(null);
     });
   }
@@ -833,7 +833,7 @@ class ApiAuthRepository implements AuthRepository {
         'otp': otp,
         'password': newPassword,
         'password_confirmation': newPassword,
-      }, includeAuth: false);
+      }, skipAuthError: true);
       return const Success(null);
     });
   }
