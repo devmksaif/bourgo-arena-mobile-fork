@@ -200,7 +200,7 @@ GoRouter createRouter(
     if (authState == AuthState.unauthenticated &&
         draftRoute != null &&
         location != draftRoute &&
-        location != '/login') {
+        !isAuthEntryRoute) {
       return draftRoute;
     }
 
@@ -248,8 +248,9 @@ GoRouter createRouter(
           return '/otp';
         }
 
-        // Allow staying on login or otp to show the "Account Setup Required" modal
+        // Allow staying on login, register, or otp to show the "Account Setup Required" modal
         if (location == '/login' ||
+            location == '/register' ||
             location == '/otp' ||
             location == '/account-setup' ||
             location == '/family-onboarding') {

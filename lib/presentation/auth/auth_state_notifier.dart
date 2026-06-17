@@ -66,6 +66,7 @@ class AuthStateNotifier extends ChangeNotifier {
     if (_session.state == AuthState.unauthenticated ||
         _session.state == AuthState.guest) {
       _registrationDraft = null;
+      unawaited(_sessionRepository.clearRegistrationDraft());
       unawaited(_apiClient.clearCache());
     }
 
@@ -277,6 +278,7 @@ class AuthStateNotifier extends ChangeNotifier {
   /// Sets the authentication state to guest mode and persists it.
   Future<void> setGuestMode() async {
     _registrationDraft = null;
+    await _sessionRepository.clearRegistrationDraft();
     _session = AuthSession.guest();
     await _sessionRepository.saveAuthState(AuthState.guest.name);
     await _apiClient.clearCache();
