@@ -1,12 +1,19 @@
 import 'package:bourgo_arena_mobile/data/models/time_slot_model.dart';
 import 'package:bourgo_arena_mobile/domain/entities/time_slot.dart' as entity;
 
+/// Normalizes dayOfWeek from API convention (0=Monday..6=Sunday)
+/// to the app convention (0=Sunday..6=Saturday).
+int? _normalizeDayOfWeek(int? dayOfWeek) {
+  if (dayOfWeek == null) return null;
+  return (dayOfWeek + 1) % 7;
+}
+
 /// Mapper to convert [TimeSlotModel] to [entity.TimeSlot] and vice-versa.
 class TimeSlotMapper {
   /// Converts [TimeSlotModel] to [entity.TimeSlot].
   static entity.TimeSlot toEntity(TimeSlotModel model) {
     final isAvailable =
-        model.available ?? model.isAvailable ?? !(model.isFullyBooked ?? false);
+        model.isAvailable ?? model.available ?? !(model.isFullyBooked ?? false);
     final displayTime = model.time ?? model.startTime ?? '';
 
     return entity.TimeSlot(
@@ -18,7 +25,7 @@ class TimeSlotMapper {
       capacity: model.capacity,
       bookedCount: model.bookedCount,
       isFullyBooked: model.isFullyBooked ?? false,
-      dayOfWeek: model.dayOfWeek,
+      dayOfWeek: _normalizeDayOfWeek(model.dayOfWeek),
       durationMinutes: model.durationMinutes,
     );
   }

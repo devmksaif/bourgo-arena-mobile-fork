@@ -317,6 +317,20 @@ class _ChildProfileScreenState extends State<ChildProfileScreen> {
             .slideY(begin: 0.05, end: 0),
         SizedBox(height: spacing.md),
         _ActionButton(
+              icon: Symbols.emoji_events,
+              label: AppLocalizations.of(
+                context,
+              )!.familyChildProfileEventsButton,
+              onTap: () => context.push('/child/$childId/events'),
+              theme: theme,
+              spacing: spacing,
+              appColors: appColors,
+            )
+            .animate(delay: 175.ms)
+            .fade(duration: 300.ms)
+            .slideY(begin: 0.05, end: 0),
+        SizedBox(height: spacing.md),
+        _ActionButton(
               icon: Symbols.list_alt,
               label: AppLocalizations.of(
                 context,

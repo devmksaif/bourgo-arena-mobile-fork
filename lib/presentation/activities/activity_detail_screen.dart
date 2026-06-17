@@ -9,17 +9,81 @@ import 'package:bourgo_arena_mobile/presentation/common/widgets/premium_network_
 import 'package:bourgo_arena_mobile/l10n/app_localizations.dart';
 
 class ActivityDetailScreen extends StatelessWidget {
-  final Activity activity;
+  final String activityId;
+  final Activity? activity;
 
-  const ActivityDetailScreen({super.key, required this.activity});
+  const ActivityDetailScreen({
+    super.key,
+    required this.activityId,
+    this.activity,
+  });
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final appColors = theme.extension<AppColors>()!;
-    final images = activity.images.isNotEmpty
-        ? activity.images
-        : <String>[if (activity.imageUrl.isNotEmpty) activity.imageUrl];
+    final l10n = AppLocalizations.of(context)!;
+
+    final act = activity;
+    if (act == null) {
+      return Scaffold(
+        backgroundColor: theme.scaffoldBackgroundColor,
+        appBar: AppBar(
+          elevation: 0,
+          scrolledUnderElevation: 0,
+          centerTitle: false,
+          backgroundColor: theme.scaffoldBackgroundColor,
+          leading: IconButton(
+            icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
+            onPressed: () => Navigator.of(context).pop(),
+            color: theme.colorScheme.onSurface,
+          ),
+          title: Text(
+            l10n.activitiesTitle.toUpperCase(),
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontFamily: AppConstants.displayFontFamily,
+              fontWeight: FontWeight.w900,
+              letterSpacing: 1.5,
+            ),
+          ),
+        ),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Symbols.sports_kabaddi,
+                  size: 64,
+                  color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.3),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  l10n.errorNotFoundTitle,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  activityId,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.5),
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    final images = act.images.isNotEmpty
+        ? act.images
+        : <String>[if (act.imageUrl.isNotEmpty) act.imageUrl];
 
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
@@ -34,7 +98,7 @@ class ActivityDetailScreen extends StatelessWidget {
           color: theme.colorScheme.onSurface,
         ),
         title: Text(
-          activity.title.toUpperCase(),
+          act.title.toUpperCase(),
           style: theme.textTheme.titleMedium?.copyWith(
             fontFamily: AppConstants.displayFontFamily,
             fontWeight: FontWeight.w900,
@@ -62,17 +126,17 @@ class ActivityDetailScreen extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  activity.title.toUpperCase(),
+                                  act.title.toUpperCase(),
                                   style: theme.textTheme.titleLarge?.copyWith(
                                     fontFamily: AppConstants.displayFontFamily,
                                     fontWeight: FontWeight.w900,
                                     color: theme.colorScheme.onSurface,
                                   ),
                                 ),
-                                if (activity.name != activity.title) ...[
+                                if (act.name != act.title) ...[
                                   const SizedBox(height: 4),
                                   Text(
-                                    activity.name,
+                                    act.name,
                                     style: theme.textTheme.bodyMedium?.copyWith(
                                       color: theme.colorScheme.onSurfaceVariant,
                                     ),
@@ -92,7 +156,7 @@ class ActivityDetailScreen extends StatelessWidget {
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Text(
-                              '${activity.basePrice.toStringAsFixed(0)} ${activity.currency}',
+                              '${act.basePrice.toStringAsFixed(0)} ${act.currency}',
                               style: theme.textTheme.titleSmall?.copyWith(
                                 fontWeight: FontWeight.w900,
                                 color: theme.colorScheme.primary,
@@ -102,12 +166,12 @@ class ActivityDetailScreen extends StatelessWidget {
                           ),
                         ],
                       ),
-                      if (activity.features.isNotEmpty) ...[
+                      if (act.features.isNotEmpty) ...[
                         const SizedBox(height: 20),
                         Wrap(
                           spacing: 8,
                           runSpacing: 8,
-                          children: activity.features.map((feature) {
+                          children: act.features.map((feature) {
                             return Container(
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 12,
@@ -134,7 +198,7 @@ class ActivityDetailScreen extends StatelessWidget {
                           }).toList(),
                         ),
                       ],
-                      if (activity.description.isNotEmpty) ...[
+                      if (act.description.isNotEmpty) ...[
                         const SizedBox(height: 24),
                           Text(
                             AppLocalizations.of(context)!.commonSectionDescription,
@@ -146,14 +210,14 @@ class ActivityDetailScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          activity.description,
+                          act.description,
                           style: theme.textTheme.bodyMedium?.copyWith(
                             color: theme.colorScheme.onSurface,
                             height: 1.6,
                           ),
                         ),
                       ],
-                      if (activity.capacity != null) ...[
+                      if (act.capacity != null) ...[
                         const SizedBox(height: 20),
                         Row(
                           children: [
@@ -164,7 +228,7 @@ class ActivityDetailScreen extends StatelessWidget {
                             ),
                             const SizedBox(width: 8),
                           Text(
-                            AppLocalizations.of(context)!.activityCapacity(activity.capacity!),
+                            AppLocalizations.of(context)!.activityCapacity(act.capacity!),
                               style: theme.textTheme.bodySmall?.copyWith(
                                 color: theme.colorScheme.onSurfaceVariant,
                               ),
@@ -180,7 +244,7 @@ class ActivityDetailScreen extends StatelessWidget {
             ),
           ),
           _ActivityBottomBookBar(
-            price: activity.basePrice,
+            price: act.basePrice,
             onBook: () {
               if (ensureAuthenticated(context)) {
                 context.push('/booking', extra: activity);

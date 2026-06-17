@@ -764,6 +764,7 @@
   "familyChildProfileSessionsButton": "Sessions",
   "familyChildProfileReservationsButton": "Reservations",
   "familyChildProfileCompletedButton": "Completed",
+  "familyChildProfileEventsButton": "Events",
   "familyChildBookingCompletedSuccess": "Marked as completed",
   "familyChildBookingCompletedFailure": "Failed to complete",
   "familyChildBookingsCompletedStatus": "Completed",

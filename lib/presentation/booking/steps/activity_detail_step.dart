@@ -2,8 +2,10 @@ import 'package:bourgo_arena_mobile/core/constants/app_constants.dart';
 import 'package:bourgo_arena_mobile/core/theme/bourgo_theme.dart';
 import 'package:bourgo_arena_mobile/l10n/app_localizations.dart';
 import 'package:bourgo_arena_mobile/presentation/booking/viewmodels/booking_view_model.dart';
+import 'package:bourgo_arena_mobile/presentation/common/widgets/child_selector_sheet.dart';
 import 'package:bourgo_arena_mobile/presentation/common/widgets/premium_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 class ActivityDetailStep extends StatelessWidget {
@@ -159,6 +161,10 @@ class ActivityDetailStep extends StatelessWidget {
                         ],
                       ),
                     ],
+                    if (viewModel.showFamilyFeatures) ...[
+                      const SizedBox(height: 20),
+                      _buildForWhom(context, theme, appColors),
+                    ],
                     const SizedBox(height: 16),
                   ],
                 ),
@@ -168,6 +174,72 @@ class ActivityDetailStep extends StatelessWidget {
         ),
         _BottomReserveBar(onPressed: onConfirm, price: viewModel.priceToPay),
       ],
+    );
+  }
+
+  Widget _buildForWhom(BuildContext context, ThemeData theme, AppColors appColors) {
+    final isSelf = viewModel.selectedChildId == null;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: appColors.bgElevated,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: appColors.bgBorder),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: () async {
+          final childId = await showChildSelectorSheet(context);
+          if (!context.mounted) return;
+          if (childId == kAddChildSentinel) {
+            await context.push('/add-child');
+            return;
+          }
+          viewModel.setSelectedChildId(childId);
+        },
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              CircleAvatar(
+                radius: 20,
+                backgroundColor: theme.colorScheme.primary.withValues(alpha: 0.1),
+                child: Icon(
+                  isSelf ? Symbols.person : Symbols.child_care,
+                  size: 20,
+                  color: theme.colorScheme.primary,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      AppLocalizations.of(context)!.bookingStepMember,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                        fontWeight: FontWeight.bold,
+                        letterSpacing: 1.5,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      isSelf
+                          ? AppLocalizations.of(context)!.planDetailMyself
+                          : AppLocalizations.of(context)!.planDetailChild,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(Symbols.chevron_right, color: theme.colorScheme.onSurfaceVariant, size: 20),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

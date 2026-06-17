@@ -84,7 +84,7 @@ class LoginViewModel extends ChangeNotifier {
           if (session.state == AuthState.pendingOnboarding && context.mounted) {
             final shouldComplete = await OnboardingSetupModal.show(context);
             if (shouldComplete == true && context.mounted) {
-              context.push(
+              context.go(
                 '/account-setup',
                 extra: _buildOnboardingData(session),
               );

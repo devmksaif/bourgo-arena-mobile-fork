@@ -2257,6 +2257,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get familyChildProfileCompletedButton => 'Completed';
 
   @override
+  String get familyChildProfileEventsButton => 'Events';
+
+  @override
   String get familyChildBookingCompletedSuccess => 'Marked as completed';
 
   @override

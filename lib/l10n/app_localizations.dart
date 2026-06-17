@@ -4346,6 +4346,12 @@ abstract class AppLocalizations {
   /// **'Terminées'**
   String get familyChildProfileCompletedButton;
 
+  /// No description provided for @familyChildProfileEventsButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Événements'**
+  String get familyChildProfileEventsButton;
+
   /// No description provided for @familyChildBookingCompletedSuccess.
   ///
   /// In fr, this message translates to:

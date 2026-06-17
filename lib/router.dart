@@ -559,6 +559,12 @@ GoRouter createRouter(
           ChildCompletedScreen(childId: state.pathParameters['childId']!),
     ),
     GoRoute(
+      path: '/child/:childId/events',
+      builder: (context, state) => MyEventsScreen(
+        childId: state.pathParameters['childId']!,
+      ),
+    ),
+    GoRoute(
       path: '/courses',
       builder: (context, state) => const CoursesScreen(),
     ),
@@ -569,8 +575,9 @@ GoRouter createRouter(
     GoRoute(
       path: '/activities/:id',
       builder: (context, state) {
-        final activity = state.extra as Activity;
-        return ActivityDetailScreen(activity: activity);
+        final activityId = state.pathParameters['id']!;
+        final activity = state.extraAsActivity;
+        return ActivityDetailScreen(activityId: activityId, activity: activity);
       },
     ),
     GoRoute(

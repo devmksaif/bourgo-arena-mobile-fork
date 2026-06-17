@@ -227,8 +227,7 @@ class ApiReservationRepository implements ReservationRepository {
                 cachePolicy: CachePolicy.refresh,
               )
               as Map<String, dynamic>;
-      final data = response['data'] as Map<String, dynamic>? ?? {};
-      final available = data['available'] as bool? ?? false;
+      final available = response['available'] as bool? ?? false;
       return Result.success(available);
     });
   }

@@ -14,7 +14,10 @@ import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
 class MyEventsScreen extends StatefulWidget {
-  const MyEventsScreen({super.key});
+  final String? childId;
+  final String? title;
+
+  const MyEventsScreen({super.key, this.childId, this.title});
 
   @override
   State<MyEventsScreen> createState() => _MyEventsScreenState();
@@ -42,7 +45,7 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
       _error = null;
     });
 
-    final result = await _getMyEventsUseCase();
+    final result = await _getMyEventsUseCase(childId: widget.childId);
     if (!mounted) return;
 
     result.when(
@@ -68,7 +71,7 @@ class _MyEventsScreenState extends State<MyEventsScreen> {
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: SubScreenAppBar(
-        title: AppLocalizations.of(context)!.myEventsScreenTitle,
+        title: widget.title ?? AppLocalizations.of(context)!.myEventsScreenTitle,
       ),
       body: _buildBody(theme),
     );

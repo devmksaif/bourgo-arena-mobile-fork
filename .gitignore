@@ -79,9 +79,14 @@ ios/.symlinks/
 .env
 .env.*
 
-#test and coverage related
+# test and coverage related
 coverage/
 artifacts/
 Makefile
 .vscode/settings.json
 .antigravitycli/
+
+# Local cache/junk
+android/.kotlin/
+*.hive
+*.lock.hive

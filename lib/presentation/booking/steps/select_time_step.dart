@@ -292,8 +292,10 @@ class _SlotTile extends StatelessWidget {
     final endFormatted = _formatTime(slot.endTime);
     // A slot reserved by the current user is always treated as
     // unavailable for selection (even if capacity allows more bookings).
+    // Note: slot.available is a legacy field that may return false even for
+    // bookable slots; defer to the availability check for definitive status.
     final isFullyBooked =
-        !isReservedByUser && (slot.isFullyBooked || !slot.available);
+        !isReservedByUser && slot.isFullyBooked;
     final isUnavailable = isReservedByUser || isReservedByOther || isFullyBooked;
 
     // Amber tint for "reserved by you", muted grey for fully booked / reserved by other.

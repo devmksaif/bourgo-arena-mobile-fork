@@ -101,10 +101,16 @@ class ApiEventRepository implements EventRepository {
   }
 
   @override
-  Future<Result<List<EventParticipant>, Failure>> getMyEvents() {
+  Future<Result<List<EventParticipant>, Failure>> getMyEvents({
+    String? childId,
+  }) {
     return executeApiCall(() async {
+      final queryParams = <String, dynamic>{};
+      if (childId != null) queryParams['child_id'] = childId;
+
       final response = await _apiClient.get(
         '/user/events',
+        queryParameters: queryParams.isNotEmpty ? queryParams : null,
         cachePolicy: CachePolicy.refresh,
         maxStale: const Duration(minutes: 1),
       );

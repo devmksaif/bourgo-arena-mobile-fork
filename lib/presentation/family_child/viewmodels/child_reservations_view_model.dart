@@ -40,7 +40,9 @@ class ChildReservationsViewModel extends BaseViewModel {
       );
       result.when(
         success: (paginated) {
-          _reservations = paginated.data;
+          _reservations = paginated.data.where((r) =>
+            r.status == 'confirmed' && r.paymentStatus == 'paid'
+          ).toList();
           _pagination = paginated;
           _currentPage = paginated.currentPage;
           clearError();
@@ -74,7 +76,9 @@ class ChildReservationsViewModel extends BaseViewModel {
       );
       result.when(
         success: (paginated) {
-          _reservations.addAll(paginated.data);
+          _reservations.addAll(paginated.data.where((r) =>
+            r.status == 'confirmed' && r.paymentStatus == 'paid'
+          ));
           _pagination = paginated;
           _currentPage = paginated.currentPage;
         },

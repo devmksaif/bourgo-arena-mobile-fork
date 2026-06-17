@@ -11,6 +11,6 @@ class GetMyEventsUseCase {
   const GetMyEventsUseCase(this._repository);
 
   /// Executes the use case.
-  Future<Result<List<EventParticipant>, Failure>> call() =>
-      _repository.getMyEvents();
+  Future<Result<List<EventParticipant>, Failure>> call({String? childId}) =>
+      _repository.getMyEvents(childId: childId);
 }

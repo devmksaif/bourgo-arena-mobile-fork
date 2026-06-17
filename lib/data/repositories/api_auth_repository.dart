@@ -107,8 +107,9 @@ class ApiAuthRepository implements AuthRepository {
                 const AuthSession(state: AuthState.pendingVerification),
               );
             }
-          } else {
-            // If fully verified but still 403, it might be an onboarding issue
+          } else if (!status.onboardingCompleted) {
+            // If fully verified but still 403 and onboarding not done,
+            // it might be an onboarding issue
             if (_currentSession != null) {
               _updateSession(
                 _currentSession!.copyWith(state: AuthState.pendingOnboarding),

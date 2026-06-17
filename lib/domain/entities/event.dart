@@ -82,7 +82,16 @@ class Event {
     this.createdAt,
   });
 
-  bool get isRegistrationOpen => status == 'open';
+  bool get isRegistrationOpen {
+    if (status == 'open') return true;
+    final deadline = registrationDeadline;
+    if (deadline == null) return false;
+    try {
+      return DateTime.now().isBefore(DateTime.parse(deadline));
+    } catch (_) {
+      return false;
+    }
+  }
 }
 
 /// Entity representing a registered event participant (from GET /user/events).

@@ -14,7 +14,9 @@ abstract interface class EventRepository {
     String eventId, {
     String? childId,
   });
-  Future<Result<List<EventParticipant>, Failure>> getMyEvents();
+  Future<Result<List<EventParticipant>, Failure>> getMyEvents({
+    String? childId,
+  });
   Future<Result<List<EventParticipant>, Failure>> getAccountRegistrations();
   Future<Result<void, Failure>> withdrawFromEvent(
     String eventId, {

@@ -4,9 +4,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:bourgo_arena_mobile/core/theme/bourgo_theme.dart';
 import 'package:bourgo_arena_mobile/core/utils/haptic_utils.dart';
-import 'package:bourgo_arena_mobile/core/utils/result.dart';
 import '../../common/widgets/app_toast.dart';
-import 'package:bourgo_arena_mobile/domain/core/failure.dart';
 import 'package:bourgo_arena_mobile/domain/entities/auth_state.dart';
 import 'package:bourgo_arena_mobile/domain/entities/child_profile.dart';
 import 'package:bourgo_arena_mobile/domain/entities/user.dart';
@@ -203,7 +201,6 @@ class _AccountSetupScreenState extends State<AccountSetupScreen> {
 
     try {
       final authStateNotifier = locator<AuthStateNotifier>();
-
       if (_data['isExistingUser'] == true) {
         await _updateExistingUserProfile(authStateNotifier);
       } else {
@@ -233,6 +230,11 @@ class _AccountSetupScreenState extends State<AccountSetupScreen> {
     result.fold(
       onSuccess: (_) {
         _handleAvatarUpload();
+        // completeRegistration updates the auth session internally,
+        // which triggers GoRouter's refreshListenable to redirect
+        // authenticated users away from /account-setup to /home.
+        // Still call _routeAfterSubmission to handle any remaining
+        // pending state that the router alone cannot redirect from.
         _routeAfterSubmission(authStateNotifier);
       },
       onFailure: (failure) {
@@ -292,11 +294,10 @@ class _AccountSetupScreenState extends State<AccountSetupScreen> {
       if (!mounted) return;
       _routeAfterSubmission(authStateNotifier);
     } else {
-      final failure = (result as FailureResult<User, Failure>).failure;
-      if (mounted) {
-        AppHaptics.error();
-        AppToast.show(context, failure.message, type: AppToastType.error);
-      }
+      // Profile update failed — likely the backend middleware blocks
+      // pending_onboarding users from PUT /member/profile. Fall back
+      // to the complete-registration endpoint instead.
+      await _completeNewUserRegistration(authStateNotifier);
     }
   }
 
@@ -325,7 +326,13 @@ class _AccountSetupScreenState extends State<AccountSetupScreen> {
       GoRouter.of(context).go('/verification-method');
     } else if (currentState == AuthState.pendingOnboarding ||
         !onboardingCompleted) {
-      GoRouter.of(context).go('/account-setup', extra: _data);
+      if (mounted) {
+        AppToast.show(
+          context,
+          AppLocalizations.of(context)!.accountSetupSessionExpired,
+          type: AppToastType.error,
+        );
+      }
     } else {
       AppToast.show(
         context,
