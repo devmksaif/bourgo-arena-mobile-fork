@@ -31,7 +31,7 @@ add_define "FIREBASE_PROJECT_ID" "${FIREBASE_PROJECT_ID}"
 add_define "DEEPL_API_KEY" "${DEEPL_API_KEY}"
 
 # Always set APP_ENV to testing to avoid production auth issues
-DART_DEFINES+=("--dart-define=APP_ENV=testing")
+DART_DEFINES+=("--dart-define=APP_ENV=local")
 
 flutter build web --release "${DART_DEFINES[@]}"
 
