@@ -424,7 +424,7 @@ class _EditProfileScreenState extends State<EditProfileScreen>
                   leadingIcon: Symbols.mail,
                   controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
-                  readOnly: true,
+                  readOnly: false,
                 ),
                 const SizedBox(height: 24),
                 AuthTextField(
@@ -433,7 +433,7 @@ class _EditProfileScreenState extends State<EditProfileScreen>
                   leadingIcon: Symbols.phone,
                   controller: _phoneController,
                   keyboardType: TextInputType.phone,
-                  readOnly: true,
+                  readOnly: false,
                 ),
               ],
             ),
