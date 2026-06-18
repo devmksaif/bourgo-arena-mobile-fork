@@ -81,6 +81,29 @@ class FamilyOnboardingViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Whether the form currently holds unsaved child input.
+  bool get _hasPendingInput =>
+      firstNameController.text.trim().isNotEmpty ||
+      lastNameController.text.trim().isNotEmpty ||
+      _selectedBirthDate != null ||
+      _selectedGender != null;
+
+  /// Commits a fully-filled pending form entry before the user leaves the
+  /// screen, so a child they typed but never tapped "add" on is not silently
+  /// dropped.
+  ///
+  /// Returns `true` when there is nothing to commit or a complete entry was
+  /// committed, and `false` when partial input fails validation (the field
+  /// errors are surfaced so the caller can keep the user on the screen).
+  bool commitPendingEntry() {
+    if (!_hasPendingInput) {
+      return true;
+    }
+    final countBeforeCommit = _members.length;
+    addMember();
+    return _members.length > countBeforeCommit;
+  }
+
   /// Removes a member from the list.
   void removeMember(int index) {
     if (index >= 0 && index < _members.length) {

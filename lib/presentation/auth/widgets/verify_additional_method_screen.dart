@@ -150,14 +150,16 @@ class _VerifyAdditionalMethodScreenState
 
   void _skipForNow() {
     if (widget.isFromOnboarding) {
-      MainLayout.tabController.value = 3;
+      // Land on Home (index 0) after skipping; index 3 is Profile, which the
+      // user perceives as being bounced back to the last onboarding screen.
+      MainLayout.tabController.value = 0;
     }
     widget.authStateNotifier.skipForSession();
   }
 
   void _skipForever() async {
     if (widget.isFromOnboarding) {
-      MainLayout.tabController.value = 3;
+      MainLayout.tabController.value = 0;
     }
     _setLoading(true);
     try {

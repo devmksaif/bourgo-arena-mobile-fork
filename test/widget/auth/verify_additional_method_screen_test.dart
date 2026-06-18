@@ -10,6 +10,7 @@ import 'package:bourgo_arena_mobile/domain/usecases/auth/send_otp_use_case.dart'
 import 'package:bourgo_arena_mobile/l10n/app_localizations.dart';
 import 'package:bourgo_arena_mobile/presentation/auth/auth_state_notifier.dart';
 import 'package:bourgo_arena_mobile/presentation/auth/widgets/verify_additional_method_screen.dart';
+import 'package:bourgo_arena_mobile/presentation/main_layout.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -77,6 +78,7 @@ void main() {
     String? phone,
     VerificationStatus? verificationStatus,
     bool onboardingCompleted = true,
+    bool isFromOnboarding = false,
   }) {
     final status =
         verificationStatus ??
@@ -116,6 +118,7 @@ void main() {
             authRepository: mockAuthRepository,
             getVerificationStatusUseCase: mockGetVerificationStatusUseCase,
             authStateNotifier: mockAuthStateNotifier,
+            isFromOnboarding: isFromOnboarding,
           ),
         ),
         GoRoute(
@@ -189,6 +192,33 @@ void main() {
 
       verify(() => mockAuthStateNotifier.skipForSession()).called(1);
     });
+
+    testWidgets(
+      'skip from onboarding lands on Home tab, not Profile tab',
+      (tester) async {
+        // Simulate a stale tab selection from a previous navigation.
+        MainLayout.tabController.value = 1;
+        addTearDown(() => MainLayout.tabController.value = 0);
+
+        await setupScreenSize(tester);
+        await tester.pumpWidget(
+          createWidgetUnderTest(
+            unverifiedMethod: 'email',
+            email: 'alex@example.com',
+            phone: '+15550000000',
+            isFromOnboarding: true,
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.textContaining('SKIP FOR NOW'));
+        await tester.pumpAndSettle();
+
+        verify(() => mockAuthStateNotifier.skipForSession()).called(1);
+        // Home is index 0; Profile (the wrong destination) is index 3.
+        expect(MainLayout.tabController.value, 0);
+      },
+    );
 
     testWidgets(
       'calls sendOtpUseCase with correct email when verify now is tapped',

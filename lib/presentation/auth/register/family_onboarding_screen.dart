@@ -123,7 +123,14 @@ class _FamilyOnboardingScreenState extends State<FamilyOnboardingScreen> {
     }
   }
 
-  void _onContinue() {
+  void _onContinue({bool allowIncomplete = false}) {
+    // Auto-commit a fully-entered child the user forgot to tap "add" on, so
+    // it is not silently dropped on navigation. On the primary action, block
+    // and surface validation errors when the pending entry is incomplete.
+    if (!_viewModel.commitPendingEntry() && !allowIncomplete) {
+      AppHaptics.error();
+      return;
+    }
     AppHaptics.light();
     _persistDraft();
     context.push(
@@ -146,7 +153,7 @@ class _FamilyOnboardingScreenState extends State<FamilyOnboardingScreen> {
           automaticallyImplyLeading: false,
           actions: [
             TextButton(
-              onPressed: _onContinue,
+              onPressed: () => _onContinue(allowIncomplete: true),
               child: Text(
                 l10n.authDoItLater,
                 style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
